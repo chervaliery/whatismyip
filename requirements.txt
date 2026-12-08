@@ -1,0 +1,2 @@
+# Runtime server only — the application code itself is Python stdlib-only.
+gunicorn==23.0.0
