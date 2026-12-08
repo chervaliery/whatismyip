@@ -193,7 +193,7 @@ def text(status, body, start_response, ctype="text/plain; charset=utf-8", nonce=
 
 def application(environ, start_response):
     headers, connection, lookup = gather(environ)
-    ip = connection["ip"]
+    ip = connection["client_ip"] or connection["ip"]  # XFF-aware: correct behind the reverse proxy
     qs = parse_qs(environ.get("QUERY_STRING", ""), keep_blank_values=True)
     field = parse_query(environ.get("QUERY_STRING", ""))
     ua = header_value(headers, "User-Agent")
